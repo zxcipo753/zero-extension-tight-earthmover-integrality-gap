@@ -1,0 +1,28 @@
+{
+  "title": "A tight Ω(log k / log log k) integrality gap for the earthmover and metric relaxations of 0-Extension",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every sufficiently large k, we construct a 0-Extension instance with exactly k terminals and an integrality gap of Ω(log k / log log k) for both the earthmover and metric linear programs. This matches the upper bound of Fakcharoenphol, Harrelson, Rao and Talwar up to absolute constants.</p><p>The construction uses iterated graph lifts and a single distribution on the finest edges. A uniform bound on scalar variation and a partition of small metric balls rule out intermediate spread on inexpensive edges. Stopping at the first expensive edge prevents losses from accumulating with the number of lifts.</p><p>When the cost graph and a graph realizing the terminal metric both exclude a complete minor of order r, the lower bound is Ω(log r / log log r). Under either restriction the upper bound is O(log r). The precise dependence on r remains open.</p>",
+  "keywords": [
+    "0-Extension",
+    "integrality gaps",
+    "earthmover distance",
+    "metric partitions",
+    "graph lifts",
+    "excluded minors"
+  ]
+}

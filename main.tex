@@ -1,0 +1,1009 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,top=1in,bottom=1.05in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+ pdftitle={A tight Omega(log k / log log k) integrality gap for the earthmover and metric relaxations of 0-Extension},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Integrality gaps, graph lifts and metric partitions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-2.2em}A tight \(\Omega(\log k / \log\log k)\) integrality gap for the\\
+earthmover and metric relaxations of 0-Extension}
+\author{Qian Peng\thanks{Corresponding author: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We prove a matching \(\Omega(\log k / \log\log k)\) integrality gap for both the earthmover and metric LP relaxations of 0-Extension for every sufficiently large number \(k\) of terminals.
+Together with the upper bound of Fakcharoenphol, Harrelson, Rao and Talwar, this determines both gaps up to absolute constants.
+We construct a sequence of graph lifts whose height grows with \(k\).
+A single distribution on the finest edges keeps the fractional cost bounded.
+For an integral assignment, we control the variation of every scalar function of the labels throughout each subtree. A partition of a small ball then rules out intermediate spread on any edge of low conditional cost. This lets us charge a loss of spread to the first expensive edge on a random path.
+The examples also give an \(\Omega(\log r/\log\log r)\) lower bound when both the cost graph and a graph realizing the terminal metric exclude \(K_r\) as a minor. Under either restriction the upper bound is \(O(\log r)\). The exact dependence on \(r\) remains open.
+\end{abstract}
+
+\section{Introduction}
+In 0-Extension one assigns each vertex of a weighted graph to a terminal, keeping the terminals fixed. An edge incurs its weight times the distance between the two assigned terminals. How much can one save by allowing a vertex to split its assignment among several terminals?
+The earthmover relaxation permits such a split and transports mass optimally across each edge. The metric relaxation allows any consistent system of pairwise distances extending the terminal metric.
+
+Fakcharoenphol, Harrelson, Rao and Talwar~\cite{FHRT} bounded the loss in rounding the metric relaxation by \(O(\log k/\log\log k)\).
+Karloff, Khot, Mehta and Rabani~\cite{KKMR} proved an
+\(\Omega(\sqrt{\log k})\) gap for the earthmover relaxation.
+Schwartz and Tur~\cite{ST} raised the metric lower bound to
+\(\Omega((\log k)^{2/3})\).
+For each fixed \(0<\varepsilon<1\), Chen and Zhu~\cite[Theorem~1]{CZ}
+obtained an earthmover gap of \(\Omega_\varepsilon((\log k)^{1-\varepsilon})\)
+for arbitrarily large \(k\). Their construction fixes the height of a sequence of expander extensions in terms of \(\varepsilon\).
+To reach the rounding bound, one needs control of the losses as the height grows. Choosing a vanishing \(\varepsilon\) in a fixed-exponent theorem gives no such control.
+
+\paragraph{The two relaxations.}
+We use base-two logarithms unless indicated otherwise.
+For a finite graph with nonnegative edge costs \(w\), terminals \(T\) and
+terminal metric \(D\), write \(I\) for the minimum of
+\(\sum_{uv}w_{uv}D(f(u),f(v))\) over maps \(f\) into \(T\) fixing \(T\).
+The earthmover LP, of optimum \(E\), assigns a law
+\(\mu_v\) on \(T\) to every vertex, with \(\mu_x=\delta_x\) at a terminal,
+and replaces each edge distance by the minimum transport cost over couplings \(\pi\) of its endpoint laws \(\mu,\nu\),
+\[
+ W(\mu,\nu)=\min_{\pi}\sum_{x,y}\pi(x,y)D(x,y).
+\]
+Write \(P\) for the metric LP optimum, the minimum weighted sum of distances over pseudometrics extending \(D\). We have \(P\le E\le I\). Indeed, two
+couplings sharing a marginal can be joined by conditional independence
+over that marginal. The triangle inequality then proves the triangle
+inequality for \(W\), and point masses realize integral assignments.
+Mixing couplings also proves joint convexity of \(W\).
+
+We take each integrality gap to be the supremum of the corresponding ratio over instances with positive relaxation value.
+
+\begin{theorem}\label{thm:gap}
+For all sufficiently large \(k\) there are instances with
+\(k\) terminals for which
+\[
+ \frac{I}{E}\ \ge\ c\,\frac{\log k}{\log\log k}
+\]
+for an absolute \(c>0\). The same lower bound holds for \(I/P\).
+Moreover, for all sufficiently large \(r\) the supremum of \(I/E\) over
+\(K_r\)-minor-free cost graphs is at least
+\(c'\log r/\log\log r\). The latter examples can
+simultaneously have terminal metrics realized on \(K_r\)-minor-free graphs.
+\end{theorem}
+
+Theorem~\ref{thm:gap} and the rounding bound of~\cite{FHRT}, reproved in Section~\ref{sec:general}, place both general integrality gaps in \(\Theta(\log k/\log\log k)\).
+The improvement over each fixed exponent follows from
+\[
+ \frac{\log k/\log\log k}{(\log k)^{1-\varepsilon}}
+ =\frac{(\log k)^\varepsilon}{\log\log k}\longrightarrow\infty .
+\]
+The constant in Theorem~\ref{thm:gap} is absolute, although the crossover can depend on \(\varepsilon\).
+For growing \(r\), the lower bound leaves a factor of order \(\log\log r\) relative to the \(O(\log r)\) upper bound in Section~9.
+Section~10 derives a conditional hardness result for fixed \(k\) from the earthmover gap. Neither LP bound requires a complexity assumption.
+
+\subsection*{Proof strategy}
+
+We build on the expander extensions of Schwartz and Tur~\cite{ST} and the small-image partitions and cloud measures of Chen and Zhu~\cite{CZ}.
+The lower bound below requires no estimates on the dependence of the constants in \cite[Sections~3--6]{CZ} on the height.
+Here each edge is subdivided into a constant number of steps before
+taking a lift. Only the finest cost graph is charged. Uniformly sampling
+a step and then a matching edge gives a conditional average of the
+normalized cost at the next finer scale. This avoids adding a separate
+fractional cost for each level.
+
+For an integral map, its labels on the descendants of a vertex form a
+measure. We measure its spread by the mean distance to its best center.
+A diffuse measure on a parent edge forces many diffuse measures on each
+expanding pair of layers below it, unless the edge is expensive. The point
+that permits unbounded height is a dichotomy for the spread on a
+cheap edge. At the corresponding scale, a small ball in the label
+space admits much finer partitions than the arbitrary small sets used
+in the first step. A scalar variation estimate on the whole subtree
+then excludes intermediate spread. For this estimate we pass through
+the internal bundle of smallest mean scalar cost. Thus a transition
+from concentrated to diffuse laws in an expanding layer must cross
+expensive edges. We stop at the first such edge, so its cost is paid once.
+
+Two features of the argument explain the choice of scales. A height of order \(\log L\) suffices when a lift has \(2^L\) points per fiber. The number of terminals then has logarithm of order \(L\log L\), while the integral cost grows at least linearly in \(L\).
+At this height even a small fixed additive error in each transition would accumulate. Lemma~\ref{lem:stop} bounds the chance of losing spread entirely in terms of the chance of encountering an expensive edge at the same step.
+
+\section{A uniform lift lemma}\label{sec:lift}
+
+The base of a lift may already contain many more than \(2^L\) vertices. We therefore count bad configurations through one lifted vertex. This gives a single threshold for \(L\) that works at every level.
+
+Fix integers
+\[
+ d=100,\qquad \Delta=2d,\qquad C=4096,\qquad H=1000.
+\]
+Let \(L\) be a sufficiently large integer and \(n=2^L\). An
+\(n\)-lift of a finite loopless multigraph \(B\) replaces every vertex
+by a fiber of \(n\) vertices and every edge by a perfect matching of
+the corresponding fibers. Parallel edges are distinguished.
+
+\begin{lemma}\label{lem:lift}
+If \(B\) has maximum degree at most \(\Delta\), it has a
+lift \(Y\) with both properties below. The lower bound on \(L\) is
+independent of the size of \(B\).
+
+\begin{itemize}
+\item Every set \(U\) with \(|U|\ge2\) and at most \(n^{9/10}\) vertices
+  per fiber spans at most \((1+C/L)(|U|-1)\) edges.
+\item For each designated bundle of \(d\) parallel edges, its lifted
+  bipartite graph on the two fibers has at least \(|S|\) edges
+  from \(S\) to its complement for every \(|S|\le n\).
+\end{itemize}
+Here the designated bundles may be any pairwise edge-disjoint family fixed before the lift is chosen.
+
+In particular the lift is simple for large \(L\), by the two-point case.
+\end{lemma}
+
+\begin{proof}
+Start with independent uniform permutations for the matchings.
+An event prescribing a consistent list of \(h\) distinct matching edges
+has probability \(p=\prod_b 1/(n)_{h_b}\), with falling factorials,
+where \(h_b\) counts prescriptions for base edge \(b\).
+Join two distinct list events whenever their prescriptions touch a common lifted vertex. We claim that this is a \emph{lopsided dependency graph}. For any list event \(A\) and family of nonneighbors, conditioning
+on avoidance of that family cannot increase the probability of \(A\)
+when the conditioning has positive probability. Indeed, force each
+prescribed permutation value in turn by swapping the images of its row and the row currently holding the prescribed value. The resulting law
+is uniform conditional on the prescriptions, since each resulting
+permutation at a step has the same number of preimages among those
+respecting the earlier steps. No previously present prescription of a
+nonneighbor is destroyed. Both removed edges touch a row or column
+specified by \(A\). Thus the probability of avoiding all the nonneighbors
+conditional on \(A\) is at most the unconditional avoidance probability,
+which proves the assertion by Bayes' rule.
+
+\emph{The local lemma criterion.} Give each event
+weight \(x_A=p_A\exp(h_A/1000)\). If every weight is at most \(1/2\)
+and the sum of the weights touching any one vertex is at most \(1/4000\),
+then
+\[
+ \prod_{B'\sim A}(1-x_{B'})\ge
+ \exp(-2\textstyle\sum_{B'\sim A}x_{B'})\ge\exp(-h_A/1000).
+\]
+Inductively the conditional probability of any event given avoidance
+of any set of other events is at most its weight. Indeed, first condition on avoiding the nonneighbors, which bounds the numerator by \(p_A\). Divide by the probability of avoiding the neighbors in the conditioning set given avoidance of those nonneighbors. The chain rule and induction on the size of the conditioning set bound this denominator below by the product of the corresponding \(1-x_{B'}\). The quotient is at most \(p_A\exp(h_A/1000)=x_A\). The base case is immediate. Positivity of the
+conditioning probabilities follows at each size by that same chain
+rule for smaller sizes. In particular all the events can be avoided.
+
+\emph{Sparsity.} A violating induced graph has a violating connected
+component, by summing the bounds on components. On \(m\ge2\) vertices
+a connected violation contains a tree and
+\[
+ j=\lfloor C(m-1)/L\rfloor+1
+\]
+further edges. Forbid each such list on a set satisfying the fiber
+cap. At a fixed lifted vertex, root the tree there. Its ordered shape
+has at most \(4^{m-1}\) possibilities, by the up/down traversal word.
+Each tree step has at most \(\Delta n\) choices. Given these vertices,
+there are at most \(m\Delta n^{9/10}\) possible further edges, from which
+we choose \(j\) without order. For a consistent list each permutation
+has at most \(n^{9/10}\) prescriptions, so the weight is at most
+\((2/n)^{m-1+j}\) for large \(L\). The sum at this vertex for size
+\(m\) is bounded by
+\[
+ (8\Delta)^{m-1}
+ \left(\frac{2\mathrm e\Delta m}{j}\,2^{-L/10}\right)^j
+ \le (8\Delta)^{m-1}2^{-Lj/20}.
+\]
+We used \(m/j\le2L/C\) and the elementary binomial bound
+\(\binom Nk\le(\mathrm eN/k)^k\), obtained by bounding the \(k\)-th
+term of \((1+k/N)^N\le\exp(k)\).
+Since \(Lj\ge\max\{L,C(m-1)\}\), each displayed summand is at most
+\(2^{-L/40}(8\Delta\,2^{-C/40})^{m-1}\). The series tends to zero
+uniformly in the base.
+
+\emph{Expansion.} Take subsets of sizes \(a\le b\) on opposite sides
+with \(a+b\le n\). A violation needs more than
+\((d-1)(a+b)/2\) internal edges. Thus \(a\ge1\),
+\(b\le1.03a\), and there are at least \(99a\) internal edges.
+Forbid all specifications of \(99a\) such edges, counting either
+orientation for the smaller side. For fixed sides, choose \(99a\)
+out of the \(100a\) row and matching positions. For a permutation
+with \(u\) selected rows the sum of probabilities over the distinct
+images in the larger side is \((b)_u/(n)_u\le(b/n)^u\), with zero
+for \(u>b\). Consequently, for fixed \(a,b\) and orientation, the
+weight sum for a bundle is at most
+\[
+ (\mathrm e n/a)^{2.03a}(100\mathrm e)^a
+ (1.03a/n)^{99a}\exp(0.099a)
+ \le (a/n)^{70a}.
+\]
+For the last bound use \(n/a\ge2\) and
+\(\mathrm e^{2.03}(100\mathrm e)1.03^{99}\exp(0.099)<2^{26}\).
+Summing over sizes tends to zero, for instance by splitting at
+\(a=\sqrt n\) and using \(n^2\) choices. A lifted vertex belongs to
+at most \(\Delta\) relevant bundles. Every forbidden event touches a vertex, so each individual weight is bounded by the sum there. The two weight sums meet the
+local lemma conditions for large \(L\). This proves the lemma.
+\end{proof}
+
+An expanding bundle is connected, since otherwise a smallest component violates the boundary inequality. Until a ball has more than \(n\)
+vertices its size grows by a factor at least \(g=1+1/d\) per step, since each new vertex receives at most \(d\) boundary edges.
+Since \(g^d\ge2\), two balls of radius \(d(L+1)\) intersect.
+Its diameter, even with two extra steps, is at most \(HL\).
+
+\section{The graphs and their metrics}\label{sec:graphs}
+
+Take an integer \(q\ge4\), to be fixed by absolute constants below.
+The height is \(t=1+\lceil\log_q L\rceil\).
+Start with \(G_t\), the lift from Lemma~\ref{lem:lift} of two vertices joined by
+a bundle of \(d\) edges. For \(j=t-1,\ldots,0\), subdivide every edge
+of \(G_{j+1}\) into a path of \(q\) segments. Leave its first and last
+segments single and replace each of its \(q-2\) internal segments by
+a bundle of \(d\) parallel edges. Apply Lemma~\ref{lem:lift} to this base to obtain
+\(G_j\). All edges in these graphs have unit length. Write \(D_j\)
+for their graph metrics. In the lift above an old edge, the fibers of
+the path vertices will be called layers 0 through \(q\). Fibers at old
+vertices are called corner fibers. Using single end segments keeps
+the old degrees unchanged. New degrees are at most \(2d\), so the
+degree hypothesis holds throughout.
+
+For \(j<t\), every fiber of \(G_j\) has diameter at most \(HL\) in its graph.
+Internal layers
+participate in an expanding bundle. A corner fiber can use a single
+matching into an internal layer and return. There are no isolated
+vertices. Every path in the ordinary subdivision lifts from any
+initial point, choosing any of the available matchings, and all
+graphs are connected. Let \(p\) be projection to the ordinary
+\(q\)-subdivision, with metric \(D_{\mathrm{sub}}\). Then
+\begin{equation}\label{eq:1}
+ D_{\mathrm{sub}}(px,py)\le D_j(x,y)
+ \le D_{\mathrm{sub}}(px,py)+HL.
+\end{equation}
+The second inequality follows by lifting and then moving in the last
+fiber. In particular, between descendants of old vertices the
+projection lower bound is \(q\) times the distance of the old vertices.
+
+\paragraph{Random projection to the preceding graph.}
+For later use there is a random map from \(G_j\) to \(G_{j+1}\).
+Project and round a point at position \(u\) along an oriented
+subdivided edge to the far endpoint with probability \(u/q\), using
+one uniform threshold per old edge and fixing corners. For adjacent
+points the expected distance of rounded images is \(1/q\).
+The triangle inequality along a path yields expected distance at most
+\(D_j(x,y)/q\) for any pair. In every realization, with rounded points
+\(x',y'\),
+\begin{equation}\label{eq:2}
+ D_j(x,y)\le qD_{j+1}(x',y')+HL+2q.
+\end{equation}
+
+\section{Partitions of small sets}\label{sec:partitions}
+
+We will need a partition for the centers of the \(2n\) laws on a bundle. A set of this size might contain a whole fiber, beyond the sparsity guarantee of Lemma~\ref{lem:lift}. We partition near heavily occupied fibers after projection and use the sparsity estimate directly elsewhere.
+
+Write \(T=V(G_0)\), \(D=D_0\), and
+\[
+ s_i=q^{i-1}L\quad(1\le i\le t),\qquad
+ K=2C+32768,\qquad M=4H+10 .
+\]
+
+\begin{lemma}\label{lem:sets}
+Each subset of \(T\) of size at most \(2n\) has, for
+each \(i\), a random partition into sets of \(D\)-diameter at most
+\(Ms_i\) with pair separation probability at most \(KD(x,y)/s_i\).
+The constants are independent of \(q\) and \(t\).
+\end{lemma}
+
+\begin{proof}
+We first record a forest argument. In a finite graph where
+every nonempty vertex set \(U\) spans at most
+\(\alpha(|U|-1)\) edges, \(\alpha=1+C/L\), one can sample an acyclic edge set, called a forest,
+containing each edge with probability at least \(1/\alpha\).
+To see this, for any nonnegative edge weights greedily add edges
+in nonincreasing order unless a cycle results. At every prefix the
+chosen edges span the components of that prefix, and the sparsity
+inequality on each component shows that at least a \(1/\alpha\)
+fraction of the prefix was chosen. Summing with coefficients equal
+to successive weight drops proves the weighted assertion. The convex
+hull of forest indicators is closed under decreasing nonnegative
+coordinates by independent thinning. If the constant \(1/\alpha\)
+vector were outside this hull, the vector from its closest hull point
+to it would be nonnegative by thinning, and would strictly separate
+it from the hull. Indeed differentiating squared distance on a segment
+from the closest point gives that separating inequality. This would
+contradict the weighted assertion.
+
+Root each sampled tree and cut edges whose deeper endpoint has one
+uniformly chosen depth residue modulo \(L\). The components have
+diameter at most \(2L\) and an original edge is separated with
+probability at most \((C+1)/L\), counting omission as a possible cut.
+The same bound times path length applies along every path of the graph.
+
+Now consider \(Z\subseteq G_j\) with \(|Z|\le2n\), for \(0\le j<t\).
+Set \(\rho=1/2048\) and let \(U\) be the closed \(\rho L\)-neighborhood
+of \(Z\). The degree bound gives
+\(|U|\le 2n\Delta^{1+\rho L}\le n^{1.01}\) for large \(L\).
+Call a fiber heavy if it contains more than \(n^{3/4}\) points of \(U\).
+Let \(A\) be the union of the whole heavy fibers and \(R=p(A)\).
+Then \(|R|\le n^{0.26}\). In the ordinary subdivision of \(G_{j+1}\),
+let \(W_0\) be the closed \(4\rho L\)-neighborhood of \(R\). It has
+at most \(n^{0.26}\Delta^{1+4\rho L}\le n^{0.3}\) points.
+
+Both \(G_j[U\setminus A]\) and the subdivision induced on \(W_0\)
+satisfy the forest hypothesis. For the former this is Lemma~\ref{lem:lift}.
+For the latter, every set of at most \(n^{0.3}\) original vertices
+in \(G_{j+1}\) satisfies that lemma's sparsity bound. To check it
+after subdivision, take a connected subgraph of the indicated size.
+For a tree the bound holds directly. Otherwise remove leaves repeatedly.
+The surviving connected graph of minimum degree at least two consists
+of entire subdivided edges since intermediate vertices have degree two.
+Suppress the subdivision vertices. The bound holds on the resulting
+original subgraph. Restoring a subdivision vertex adds one vertex and
+one edge, as does restoring a leaf, so the bound persists. Sum over
+components.
+
+Choose a uniform threshold in \([\rho L,2\rho L]\). Classify a point of
+\(Z\) as near if its distance to \(A\) is at most this threshold, and far
+otherwise. With \(A\) empty all points are far. Partition the far points
+using the first forest construction. Partition the near points using
+the forest construction on \(W_0\) applied to their projections. Use
+disjoint part names for the two classifications. The diameter is at
+most \((H+2)L\) by \eqref{eq:1}.
+
+For two points at distance \(b\le\rho L\), the probability of different
+classifications is at most \(b/(\rho L)\). If both are far, a shortest
+path lies in \(U\setminus A\). If both are near, its projection lies
+in \(W_0\) since the first projection is within \(2\rho L\) of \(R\).
+The forest samples are independent of the threshold. Thus separation
+has probability at most \((1/\rho+C+1)b/L\), which also suffices
+when \(b>\rho L\).
+
+To obtain the claim on \(T\), apply the random rounding of Section~\ref{sec:graphs}
+successively up to \(G_{i-1}\), using fresh randomness, and partition
+the resulting image there. Expected distance decreases by a factor
+at least \(q\) at each step. Pulling back gives the claimed probability.
+By \eqref{eq:2} the pulled-back diameter is bounded by
+\[
+ q^{i-1}(H+2)L+(HL+2q)\sum_{a=0}^{i-2}q^a
+ \le Ms_i .
+\]
+The sum is zero for \(i=1\). This proves Lemma~\ref{lem:sets}.
+\end{proof}
+
+\section{A local estimate for measures on an expanding bundle}\label{sec:local}
+
+For a probability law \(\mu\) on \(T\) set
+\[
+ F(\mu)=\min_{z\in T}\mathbb E_{x\sim\mu}D(x,z).
+\]
+This functional is 1-Lipschitz for \(W\), by transporting to the
+same center. Also \(F((\mu+\nu)/2)\ge(F(\mu)+F(\nu))/2\) by taking
+the minimum after averaging.
+
+Lemma~\ref{lem:sets} holds with the same \(K,M\) for every \(q\ge4\). We now fix \(a\) and then \(q\) by setting
+\[
+ a=1/(10^4 d K),\qquad q=\lceil100(M+3)/a\rceil .
+\]
+All subsequent lower thresholds on \(L\) may depend on these constants.
+Fix a bundle from Lemma~\ref{lem:lift} with vertex laws \(\nu_v\) on \(T\). Let
+\(\bar\nu\) denote their uniform average and set \(s=s_i\). Suppose
+\begin{equation}\label{eq:3}
+ \frac{1}{dn}\sum_{uv} W(\nu_u,\nu_v)\le (a/d)s.
+\end{equation}
+
+\begin{lemma}\label{lem:bundle}
+If \(F(\bar\nu)>(M+1)s\), then fewer than \(n\) vertices
+have \(F(\nu_v)\le4as\).
+\end{lemma}
+
+\begin{proof}
+For any scalar values \(h_v\) and median \(m\) on this
+bundle,
+\begin{equation}\label{eq:4}
+ \sum_v|h_v-m|\le\sum_{uv}|h_u-h_v|.
+\end{equation}
+Indeed, integrate the boundary inequalities for upper level sets
+above the median and lower level sets below it. Each has at most
+\(n\) vertices, and an edge contributes in total its absolute
+difference. If at least \(n\) values \(F(\nu_v)\) are at most \(4as\),
+use a lower median in \eqref{eq:4}. By \eqref{eq:3} and Lipschitz continuity the mean
+of these values over all vertices is at most \(4as+as/2\le5as\).
+
+Pick a minimizing center \(z_v\) for each law. For every edge,
+\[
+ D(z_u,z_v)\le F(\nu_u)+W(\nu_u,\nu_v)+F(\nu_v).
+\]
+Regularity gives mean center distance over edges at most \(11as\).
+Partition the at most \(2n\) centers by Lemma~\ref{lem:sets}. The expected number
+of crossing edges is at most \(11aKdn<n\). In a realization with
+fewer than \(n\) crossings one part contains more than \(n\) vertices
+counting multiplicity. Otherwise summing the boundary inequalities
+would give at least \(2n\) incidences of crossing edges.
+For one center \(z\) in that part the median of \(D(z_v,z)\) is
+at most \(Ms\). Applying \eqref{eq:4} again bounds the mean by
+\(Ms+11das/2\). Adding the mean \(F(\nu_v)\) gives
+\(F(\bar\nu)\le(M+1)s\), a contradiction.
+\end{proof}
+
+\section{The instance and its fractional cost}\label{sec:instance}
+
+The nonterminals are a disjoint copy of \(V(G_1)\). The terminal set
+and metric are \((T,D)=(V(G_0),D_0)\). Use the following random chain
+of edges to specify cost weights. Choose a uniform edge of \(G_t\).
+From an edge in \(G_{i+1}\) choose uniformly one of its \(q\) segments,
+then a uniform lifted edge in that segment in \(G_i\), down to \(G_1\).
+All lifted edges in the \(q\) segments are children of the old edge. Write \(Y_i\) for the edge at
+level \(i\). The nonterminal edges are those of \(G_1\). Their costs are
+\begin{equation}\label{eq:5}
+ w_e=\Pr[Y_1=e],\qquad
+ \Pr[Y_i=c\mid Y_{i+1}=e']=\frac{1}{q\,|J|}
+ \quad(c\text{ in the lifted segment }J\text{ above }e').
+\end{equation}
+Here \(|J|\) is \(n\) or \(dn\), and a nonchild has probability zero.
+Distinct old edges have disjoint child edge sets even when they share
+a corner fiber. Thus all conditional averages below are with respect
+to one finite probability tree.
+
+\paragraph{Terminal edges.}
+There is a separate experiment for the terminal edges. Choose a uniform
+vertex of \(G_t\) and repeatedly choose a uniform point in the corner
+fiber over the current vertex down to \(G_0\). Write \(X_i\) for these
+vertices. Give each pair \((X_1,X_0)\) weight its probability divided
+by \(L\), aggregating identical pairs. Other cost weights are zero.
+
+\paragraph{Fractional assignment.}
+Assign a nonterminal \(v\) the uniform law on its corner fiber in
+\(G_0\). Each nonterminal edge admits a coupling along a path of length
+\(q\) by composing one matching at each step. Each terminal edge has
+transport distance at most \(HL\) by the fiber diameter bound. Thus
+\begin{equation}\label{eq:6}
+ E\le q+H.
+\end{equation}
+Also \(P>0\). Pick two distinct terminals of positive weighted degree.
+The connected nonterminal graph has positive weight on every edge,
+so a path between the two exists with least edge weight \(w_{\min}>0\).
+Its contribution is at least \(w_{\min}\) times their terminal distance.
+
+\section{Integral cost by a stopped descent}\label{sec:descent}
+
+Fix any integral map \(f:V(G_1)\to T\). For \(v\in G_1\) put
+\(\nu_v=\delta_{f(v)}\). For each subsequent level, \(\nu_v\) is the
+average of the laws on the corner fiber over \(v\) in the preceding
+level. At the top, the average of all vertex laws is the law of
+\(f(X_1)\), denoted by \(\nu_*\).
+
+For an edge \(e=uv\) in \(G_i\) let \(\nu_e=(\nu_u+\nu_v)/2\).
+Define \(A_e\) at the bottom by
+\(D(f(u),f(v))/L\), and at every other level by the conditional mean
+of \(A\) on its children under the chain in Section~\ref{sec:instance}. Let \(A_*\)
+be the uniform mean at the top. The nonterminal part of the integral
+objective is exactly \(L A_*\). For every edge we have
+\begin{equation}\label{eq:7}
+ W(\nu_u,\nu_v)\le s_i A_e.
+\end{equation}
+Equality holds at the bottom. To prove the induction step for a
+parent in \(G_{i+1}\), let \(\lambda_0,\ldots,\lambda_q\) be the
+uniform averages of child vertex laws on its successive layers.
+The two end averages are the parent vertex laws.
+This identity uses the corner experiment. The following marginal calculation concerns a single segment at a time and requires no identification of the two experiments. On each segment
+a uniform lifted edge has uniform endpoints on the respective layers.
+Mixing couplings and using the induction hypothesis bounds
+\(W(\lambda_{j-1},\lambda_j)\) by \(s_i\) times the mean child
+\(A\) in that segment. The sum is bounded by \(q s_i A_e\),
+which proves \eqref{eq:7}.
+
+\subsection{Scalar variation down an entire subtree}\label{sec:variation}
+
+The endpoint estimate \eqref{eq:7} by itself gives no bound on the spread of identical endpoint laws. To control spread within a law we compare two independent samples and test the labels against scalar functions.
+
+For any real function \(h\) on \(T\) let \(b_e(h)\) be the conditional
+mean over bottom edges \(xy\) descending from \(e\) of
+\[
+ |h(f(x))-h(f(y))|/L .
+\]
+Write \(V_h(\mu)=\mathbb E|h(X)-h(Y)|\) for independent
+\(X,Y\sim\mu\). The following estimate has no factor depending on
+the number of generations.
+
+\begin{lemma}\label{lem:scalar}
+For every edge in \(G_i\),
+\begin{equation}\label{eq:8}
+ V_h(\nu_e)\le 4 s_i b_e(h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the pseudometric \(D_h(x,y)=|h(x)-h(y)|\) and its
+transport cost \(W_h\). The proof of \eqref{eq:7} works verbatim with this
+pseudometric and \(b_e(h)\). In particular for \(i\ge2\) the total
+\(W_h\)-distance along the layer averages of the children of \(e\)
+is at most \(s_i b_e(h)\). The mean law \(\bar\nu\) of the vertices
+of \emph{any} internal bundle is therefore within \(s_i b_e(h)\) of
+\(\nu_e\) in \(W_h\), by mixing couplings. Using two independent
+copies of a coupling gives
+\[
+ V_h(\nu_e)\le 2s_i b_e(h)+V_h(\bar\nu).
+\]
+
+Choose an internal bundle minimizing the mean of \(b_c(h)\) over
+its child edges \(c\), and call this mean \(b'\). Because the \(q\)
+segments have equal probability,
+\(b'\le q b_e(h)/(q-2)\le2 b_e(h)\).
+For its vertices put \(m_v=\mathbb E_{\nu_v}h\). For uniform
+independent vertices \(u,v\), using a median and \eqref{eq:4} gives
+\[
+ \mathbb E |m_u-m_v|
+ \le \frac1n\sum_{xy\text{ in bundle}}|m_x-m_y|
+ \le d s_{i-1} b'.
+\]
+Here \(|m_x-m_y|\le W_h(\nu_x,\nu_y)\). Also
+\(\mathbb E_{\nu_v}|h-m_v|\le V_h(\nu_v)\) by averaging over an
+independent second sample. Finally
+\(V_h(\nu_{xy})\ge (V_h(\nu_x)+V_h(\nu_y))/4\) by retaining the
+two same-endpoint cases. Regularity therefore gives
+\[
+ V_h(\bar\nu)\le d s_{i-1} b'+
+ 2\mathbb E_v V_h(\nu_v)
+ \le d s_{i-1} b'+4\mathbb E_{c}V_h(\nu_c),
+\]
+where the last average is over that bundle. At \(i=1\),
+\(V_h(\nu_e)=s_1 b_e(h)/2\). By induction the coefficient of
+\(s_i b_e(h)\) in the bound at the next step is at most
+\(2+2(d+16)/q\le4\). This proves \eqref{eq:8}.
+\end{proof}
+
+For any fixed partition, its separation indicator is half the sum
+of the absolute differences of the part indicators. Thus \eqref{eq:8}
+applies by summation and averaging to any random partition.
+The minimizing bundle in the proof of \eqref{eq:8} may vary with the
+indicator. Both sides of \eqref{eq:8} refer to the original law and edge
+weights, independent of that choice.
+In particular, if the separation probabilities satisfy
+\(p(x,y)\le J D(x,y)/s_i\) on all of \(T\), then
+\begin{equation}\label{eq:9}
+ \mathbb E_{X,Y\sim\nu_e}p(X,Y)
+ \le \frac{4s_i}{L}
+ \mathbb E[p(f(x),f(y))\mid Y_i=e]\le 4J A_e,
+\end{equation}
+where \(X,Y\) are independent and \(xy=Y_1\) is the random bottom
+edge. The partition may depend on the chosen
+edge and its law. It is held fixed as a distribution when applying
+\eqref{eq:8} throughout that subtree.
+
+\subsection{Small balls and the absence of intermediate spread}\label{sec:balls}
+
+The support of a descendant law can be much larger than \(2n\). The next partition uses a radius bound in place of the cardinality bound of Lemma~\ref{lem:sets}.
+For any center \(z\in T\), scale \(s=s_i\) and ball
+\(B_D(z,32as)\), there is a partition of the ball of diameter
+at most \(as/4\) and pair separation probability at most
+\((K/a)D(x,y)/s\). Here there is \emph{no restriction on the number of points of the ball}.
+
+Indeed, round to \(G_{i-1}\) as in Lemma~\ref{lem:sets}. At each step the rounded
+distance is at most the original distance divided by \(q\), plus
+two, by projection and movement to the corners. Thus the entire
+image lies in the ball of radius \(32aL+3\) about the rounded center.
+The ball of radius \(64aL+6\) there has at most
+\(\Delta^{64aL+7}\le n^{9/10}\) vertices for sufficiently large
+\(L\). Its induced graph satisfies the forest hypothesis of Section~\ref{sec:partitions}
+by Lemma~\ref{lem:lift}. Sample a forest and cut at depth residues modulo
+\(m=\lfloor aL/16\rfloor\), which is at least \(aL/32\) for large
+\(L\). For image pairs at distance at most \(32aL+3\) a shortest
+path stays in the larger ball. Their separation probability is at
+most \((C+32/a)/L\) times their distance. For greater distances this
+bound is already at least one. Expected distance contraction gives
+the asserted separation estimate on pulling back. The diameter is
+at most
+\[
+ 2m q^{i-1}+(HL+2q)\sum_{j=0}^{i-2}q^j
+ \le s\left(a/8+\frac{H+2q/L}{q-1}\right)\le as/4
+\]
+for the fixed \(q\) and sufficiently large \(L\).
+
+Set
+\[
+ B_*=\frac{a}{10^6 d q K}.
+\]
+Call an edge expensive if \(A_e>B_*\), and diffuse if
+\(F(\nu_e)\ge a s_i\). Use one formal root with law \(\nu_*\),
+value \(A_*\), children the edges of \(G_t\), and diffuse threshold
+\(a q s_t\).
+
+\begin{lemma}\label{lem:spread}
+On every nonexpensive edge of \(G_i\), either
+\(F(\nu_e)<a s_i\) or \(F(\nu_e)>4a s_i\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(as\le F(\nu_e)\le4as\), where \(s=s_i\).
+Choose a minimizing center \(z\) and set \(h(x)=D(x,z)\).
+For \(X\sim\nu_e\), put \(m_0=\mathbb E h(X)=F(\nu_e)\).
+Since \(h\) is 1-Lipschitz, \eqref{eq:8} gives
+\[
+ \mathbb E|h(X)-m_0|\le4sB_*.
+\]
+On \(U=\{x:h(x)>16as\}\) the deviation exceeds \(12as\). Hence
+\[
+ \Pr[X\in U]\le B_* /(3a),\qquad
+ \mathbb E[h(X)\mathbf{1}_U(X)]\le 6sB_* .
+\]
+The second bound uses \(h\le |h-m_0|+m_0\).
+
+Extend the small-ball partition to all of \(T\) using an independent
+uniform radius in \([16as,32as]\). Inside that radius keep the parts
+of the ball partition, and put every outside point in a single new
+part. The resulting separation probability is at most
+\((2K/a)D(x,y)/s\) for every pair, by the probability of a threshold
+crossing and the ball estimate. For independent \(X,Y\sim\nu_e\),
+\eqref{eq:9} bounds the separation probability by \(8K B_*/a\).
+When both avoid \(U\), their distance is at most \(as/4\) in a
+common part and at most \(32as\) in any event. On the complementary
+event use \(D(X,Y)\le h(X)+h(Y)\). By independence and a union bound
+its contribution to mean distance is at most
+\(2(6sB_*+m_0 B_* /(3a))\le16sB_*\). Consequently
+\[
+ F(\nu_e)\le \mathbb E D(X,Y)
+ \le as/4+(256K+16)sB_* < as.
+\]
+Here the first inequality averages the choice of center over \(Y\).
+This contradiction proves Lemma~\ref{lem:spread}.
+\end{proof}
+
+\subsection{Stopping at the first expensive edge}\label{sec:stopping}
+
+\begin{lemma}\label{lem:stop}
+At any diffuse parent which is not expensive, including
+the root, the conditional probability of a child which is not diffuse
+is at most
+\begin{equation}\label{eq:10}
+ 6d\,\Pr[\text{child is expensive}\mid\text{parent}].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For an ordinary parent whose children belong to \(G_i\),
+write \(s=s_i\). The mean \(A\) in any one segment is at most
+\(qB_*\le a/d\). In particular every internal bundle satisfies \eqref{eq:3}.
+From the proof of \eqref{eq:7} the sum of transport distances between
+successive layer averages is at most \(qsB_*\). By joint convexity,
+each internal bundle's uniform vertex law
+\((\lambda_{j-1}+\lambda_j)/2\) is within \(qsB_*\) of the parent edge
+law \((\lambda_0+\lambda_q)/2\). Its spread is therefore at least
+\((a q-qB_*)s>(M+1)s\). At the root there is just
+one expanding bundle with mean law \(\nu_*\). It also satisfies
+these hypotheses with \(s=s_t\).
+
+In any such bundle \(j\), put
+\(S=\{v:F(\nu_v)\le 2as\}\). We have \(|S|<n\) by Lemma~\ref{lem:bundle}.
+Every edge crossing the boundary of \(S\) is expensive. Indeed, for
+a nonexpensive edge \(c=uv\), \eqref{eq:7} and mixing give
+\(W(\nu_u,\nu_c),W(\nu_v,\nu_c)\le B_*s/2\).
+By Lemma~\ref{lem:spread} and Lipschitz continuity of \(F\), both endpoints
+are in \(S\) or both are outside. Thus expansion gives
+\(|S|\le dn p_j\) where \(p_j\) is the expensive fraction of the bundle.
+A child which is not diffuse has both endpoint spreads below \(2as\),
+by the averaging inequality for \(F\). Thus within that bundle its
+fraction is at most \(dp_j\), by counting edges from just one
+layer. An end matching has the same bound using its adjacent internal
+bundle and the endpoint in their common layer. Averaging the bounds
+over segments uses each internal bundle at most three times.
+Indeed, for an ordinary parent this gives at most
+\[
+ \frac{3d}{q}\sum_{j\ \mathrm{internal}}p_j
+ \le 3d\,\Pr[\text{child is expensive}\mid\text{parent}].
+\]
+At the root the single bundle gives the factor \(d\). Both estimates imply \eqref{eq:10}.
+\end{proof}
+
+\paragraph{Disjoint stopping events.}
+Suppose now that \(A_*<B_* /(48d)\) and the root is diffuse.
+Along the random chain stop at the first expensive edge or at the
+first edge which is not diffuse, giving priority to expense in a tie.
+The probability of stopping for expense is at most \(A_*/B_*\).
+Indeed, at each possible first expense the conditional expectation
+of the bottom value is its current \(A_e>B_*\). These histories
+are disjoint and the bottom value is nonnegative. Summing \eqref{eq:10} over
+all continuing histories, the probability of a stop for lack of
+spread is at most \(6d A_*/B_*\). Thus the probability of
+either stop is at most
+\[
+ (6d+1)/(48d)<1 .
+\]
+Yet a bottom edge with \(A_e\le B_*\) has
+\(F(\nu_e)=D(f(u),f(v))/2\le B_*L/2<aL\).
+Every path must stop, a contradiction.
+
+\paragraph{Spread at the root.}
+It remains to justify diffusion at the root when terminal cost is
+small. For independent copies of the terminal experiment, their
+endpoints \(X_0,X'_0\) satisfy
+\[
+ D(X_0,X'_0)\ge q^t D_t(X_t,X'_t)
+\]
+by \eqref{eq:1} at the corners repeatedly. A ball of radius \(L/16\) in
+\(G_t\) has at most \(d^{1+L/16}\le n\) vertices for large \(L\).
+Consequently the expected terminal distance is at least
+\(q^t L/32\). Half that lower bound applies to the mean distance
+to any single center, by the triangle inequality. If the terminal
+part of the objective is less than \(q^t/128\), coupling \(X_0\)
+to \(f(X_1)\) gives
+\[
+ F(\nu_*)\ge q^t L/64-\mathbb E D(X_0,f(X_1))
+ > q^t L/128\ge a q s_t.
+\]
+So either the terminal cost is at least \(q^t/128\) or the nonterminal
+cost is at least \(LB_* /(48d)\). Since \(q^{t-1}\ge L\),
+\begin{equation}\label{eq:11}
+ I\ge LB_* /(48d)=\Omega(L).
+\end{equation}
+
+\section{Parameters, padding the terminal count and excluded minors}\label{sec:counts}
+
+\noindent\emph{Completion of the proof of Theorem~\ref{thm:gap}.}
+Let \(k_0=|V(G_0)|\). Every step multiplies vertex count by at least
+\(n\) and at most \(n(1+qd)\), by the degree bound and the number
+of subdivision vertices. Thus
+\[
+ 2n^{t+1}\le k_0\le 2n[n(1+qd)]^t .
+\]
+In particular \(\log k_0=\Theta(L\log L)\) as \(L\to\infty\). The constants
+include the fixed \(q\). Equations \eqref{eq:6} and \eqref{eq:11} give the stated bound
+for this sequence.
+
+For any sufficiently large integer budget \(b\), take the largest
+integer \(L\) with \(2n[n(1+qd)]^t\le b\). This choice exists for
+large \(b\) and tends to infinity. The logarithm of the upper
+envelope at \(L+1\) is still \(O(L\log L)\), so
+\(L=\Theta(\log b/\log\log b)\). To obtain exactly \(k\)
+terminals take \(b=k\) and add isolated terminals to the cost graph,
+attaching each as a unit leaf at one old terminal in the metric graph.
+The old fractional solution extends, and mapping all new leaves to
+their attachment is nonexpansive and fixes old terminals. No integral
+solution improves. This proves the first assertion for every large
+\(k\).
+
+For the minor assertion use \(b=\lfloor(r-1)/2\rfloor\) without
+padding. The entire cost graph has at most \(2k_0<r\) vertices and
+the terminal metric graph has \(k_0<r\). A minor cannot increase
+vertex count. The same estimates now give the minor-free lower bound. This argument uses only vertex counts and leaves the size of the largest clique minor undetermined.\hfill\(\square\)
+
+\section{Upper bounds and the two meanings of minor exclusion}\label{sec:upper}
+
+There are two distinct hypotheses. One can exclude \(K_r\) in the cost graph or in a graph whose shortest-path metric restricts to \(D\) on \(T\). Under either hypothesis we first give a self-contained \(O(r)\) bound. The skeleton
+argument is based on Abraham, Gavoille, Gupta, Neiman and Talwar~\cite{AGGNT}.
+The sharper logarithmic conclusion is stated separately as a
+consequence of Conroy and Filtser~\cite{CF}.
+
+\subsection{A self-contained partition bound}\label{sec:skeleton}
+
+For a graph of positive lengths excluding \(K_r\), \(r\ge3\), and a
+scale \(s>0\), there is a random partition of weak diameter at most
+\(6s\) cutting every ball of radius \(b\) with probability at most
+\(O(r)b/s\). Weak diameter uses the original graph distances. A ball is cut if it meets more than one part.
+
+Set \(\lambda=16r/s\). Subdivide so every edge has length at most
+\(1/\lambda\). This preserves old distances and minor exclusion.
+For the latter fact, a degree-two subdivision vertex on its own
+cannot be a model branch set of a clique of order at least four.
+Otherwise smooth it out of the branch set containing it, restoring
+the original edge, which preserves connectivity and any required
+adjacency. For \(r=3\) the graphs are forests, unchanged in acyclicity
+by subdivision. It suffices to restrict the resulting partition back.
+
+\paragraph{Carving connected regions.}
+Recursively work in one residual connected component at a time.
+Previously carved regions neighboring it are connected and pairwise
+adjacent. Choose a root in the component and take the union \(S\) of
+shortest paths inside it from the root to one neighboring vertex
+in the component for each such region. Use the root alone if there
+are none. Carve all vertices within residual distance \(U\) of \(S\),
+where \(U\) has fresh density
+\(\lambda\exp(-\lambda u)/Z\) on \([0,s]\),
+\(Z=1-\exp(-\lambda s)\). This carves a connected region adjacent
+to all previous neighbors, proving the invariant by induction.
+Contracting the previous neighbors and the current component shows
+there are at most \(r-2\) previous neighbors.
+
+\paragraph{Expected change in the potential.}
+Fix a vertex \(x\) and follow its component until capture. For every
+neighboring region let \(z\) be the shortest distance from \(x\)
+through the component to that region, including the last edge.
+Use potential \(\Phi=\sum\exp(-\lambda z)\), and set it to \(8r\)
+after capture. Write \(h\) for the current distance to \(S\).
+A previous summand can be lost or decreased only if its witnessing
+path meets the carving, which requires \(U\ge h-z\). Its expected
+loss is thus at most \(\exp(-\lambda h)/Z\), counting the old sum as
+lost at capture. If \(U<h\), the new region is a neighbor at distance
+at most \(h-U+1/\lambda\) by following a shortest path to \(S\).
+Indeed, the last vertex on this path before entry into the carved region has residual distance greater than \(U\) from \(S\), and the next edge has length at most \(1/\lambda\).
+The new summand contributes at least
+\[
+ \int_0^{\min(h,s)} \exp(-\lambda(h-u)-1)
+ \frac{\lambda\exp(-\lambda u)}{Z}\,du
+ =\frac{\lambda\min(h,s)}{\mathrm e}\frac{\exp(-\lambda h)}{Z}
+\]
+in expectation. Including the capture probability and the losses from old summands gives the conditional drift lower bound
+\[
+ \mathbb E[\Phi_{\mathrm{next}}-\Phi]\ge
+ \frac{\exp(-\lambda h)}{Z}
+ \left[\frac{\lambda\min(h,s)}{\mathrm e}-r+
+ 8r\big(1-\exp(-\lambda(s-h))\big)_+\right].
+\]
+Here the positive part applies to the parenthesis. For \(h\ge s/2\)
+the first term in brackets is at least \(8r/\mathrm e\). For
+\(h<s/2\) the last term exceeds \(2r\). Hence the bracket is at
+least \(r\). Telescoping over the finitely many steps gives
+\(\mathbb E\sum\exp(-\lambda h)/Z\le8\), summed before capture.
+
+Until a ball around \(x\) is first touched its shortest paths from
+\(x\) survive inside this component. A partial first touch requires
+\(|U-h|\le b\), of conditional probability at most
+\(2\lambda b\exp(\lambda b)\exp(-\lambda h)/Z\).
+This proves the desired order of cut probability for the carving
+when \(b\le1/\lambda\). For larger \(b\) the trivial bound suffices.
+
+\paragraph{Diameter control.}
+Refine each region using the component metric at its carving. On
+each of its at most \(r\) paths take a maximal set of points at mutual
+distances greater than \(s\). Every region vertex lies within \(2s\)
+of a selected point. In a fixed order assign vertices to the first
+such point within a common uniform radius in \([2s,3s]\). Each part
+has weak diameter at most \(6s\). Given an intact ball with
+\(b\le1/\lambda\), the relevant points are within \(4s\) of \(x\).
+There are at most nine per path, since the paths are geodesic in
+the component metric. A partial hit by any point requires a radius
+in an interval of length at most \(2b\). A union bound proves the
+partition claim.
+
+\subsection{Rounding on the cost graph}\label{sec:cost}
+
+Let \(d'\) be any pseudometric feasible for \(P\). Give cost edges
+length \(d'(u,v)\), contracting zero lengths. In each connected
+component the resulting path metric \(m\) dominates \(d'\) and equals
+it on cost edges. In particular it dominates \(D\) on terminal pairs.
+No two different terminals are contracted. Assign components without
+terminals constantly. For other components set \(h(v)=m(v,T)\).
+Points of height zero are assigned to their terminal.
+
+For positive heights, choose a shared uniform shift in \([0,1)\)
+and group heights into bands \([A,2A)\) with \(A=2^{j+\mathrm{shift}}\),
+\(j\in\mathbb Z\). Suppose one has partitions of diameter at most
+\(A\) separating pairs with probability at most \(\beta m(u,v)/A\).
+Use a fresh partition at each occupied band, restrict to that band,
+and for each part assign all points to a nearest terminal of one
+representative. Every point moves at most \(3h(v)\) in \(m\).
+
+For an edge of length \(b\), write \(h\) for the smaller height.
+The larger is at most \(h+b\). If \(b\ge h\) the triangle inequality
+bounds the objective distance by \(O(b)\), also for two zero heights.
+Otherwise the probability of different bands is at most
+\(\log(1+b/h)\le b/(h\ln 2)\), and within a common band the
+conditional split probability is at most \(2\beta b/h\).
+The terminal distance is always \(O(h)\) in this latter regime.
+Summing expectations gives \(I\le O(1+\beta)P\). Zero-length contractions
+and taking subgraphs preserve exclusion.
+
+Section~\ref{sec:skeleton} gives \(\beta=O(r)\) by setting \(s=A/6\). This proves
+a bound independent of \(k\) without external results. More sharply,
+\cite[Theorem~2]{CF} states that at diameter \(A\), balls of radii
+\(\gamma A\) for \(0\le\gamma\le\delta\), with absolute \(\delta>0\),
+are intact with probability at least
+\(\exp(-O(\log r)\gamma)\). Using \(1-\exp(-u)\le u\) for small
+radii and probability at most one otherwise gives \(\beta=O(\log r)\).
+Thus \(I\le O(\log r)P\) for a minor-free cost graph by that theorem.
+
+\subsection{Minor-free terminal metric}\label{sec:terminal}
+
+Suppose instead that the terminals lie in a graph metric excluding
+\(K_r\). Use the same bands with \(h(v)=d'(v,T)\) on the full instance.
+For diameter \(A\) suppose terminal balls of radius \(b\) are cut with
+probability at most \(\beta b/A\), \(\beta\ge1\). This is preserved by
+restriction from the realizing graph. In a band \([A,2A)\) repeatedly
+sample independent terminal partitions at diameter \(16\beta A\)
+and independent uniform thresholds \(U\in[3A,4A]\).
+Assign each still unassigned vertex if all terminals within \(U\)
+of it belong to one part, using a common fixed representative of
+that part in this trial. Each vertex succeeds with probability at
+least \(1-6/16\), by padding at its nearest terminal. Every assignment
+moves the vertex by at most \((4+16\beta)A\) in \(d'\).
+
+For a pair in a common band at distance \(b<A\), the terminal sets
+within the thresholds share a nearest terminal of the first point.
+Thus simultaneous successes agree. Conditional on the partition,
+both tests ask whether \(U\) is less than the distance to the
+complement of this terminal's part. The two distances differ by at
+most \(b\), or both are infinite. The probability of a one-sided
+success in that trial is at most \(b/A\). The expected number of
+trials until the first success of either is at most two, so the
+separation probability is at most \(2b/A\), also sufficient for
+\(b\ge A\). With the same band calculation as above, the expected
+distance is \(O(\beta)b\). Taking \(\beta=O(r)\) from Section~\ref{sec:skeleton} or \(\beta=O(\log r)\) from~\cite{CF} yields the two asserted bounds.
+
+\subsection{General comparison}\label{sec:general}
+
+For completeness we give the scale averaging argument of~\cite{FHRT} for general terminal metrics. Use the bands of Section~\ref{sec:terminal}, put
+\(J=\max(2,\log k)\), and in each band choose a uniform random ordering
+of the terminals and independently a radius with density
+\(1/(u\ln J)\) on \([2A,2AJ]\). Assign to the first terminal within
+the radius. The expected movement, conditional on the band, is at
+most \(2A(J-1)/\ln J\). Conditional on the shift, the expected movement of either point is at most \(2(J-1)/\ln J\) times its height. For \(b\ge h\) the sum of heights is at most \(3b\), so the triangle inequality gives an expected cost of \(O(bJ/\ln J)\). For \(b<h\) the sum is at most \(3h\) and the probability of different bands is at most \(b/(h\ln 2)\). The contribution from different bands is again \(O(bJ/\ln J)\).
+
+In a common band and for \(b<h\), order the terminals by the minimum
+of their distances to the two points, breaking ties arbitrarily.
+For terminal number \(j\) to be the first in the union of their
+radius balls and separate the pair, the radius must lie between its
+two distances, an interval of length at most \(b\). Conditional on
+such a radius its chance to come first is at most \(1/j\). The
+resulting distance is at most \(2u+b\le3u\). Integration and summation
+give at most \(3b(1+\ln k)/\ln J\). Points of height zero are treated
+as before. Thus the upper bound is \(O(\log k/\log\log k)\) for large
+\(k\). All these rounding estimates apply also with \(E\) in place
+of \(P\).
+
+\section{Conditional hardness for a fixed terminal metric}\label{sec:hardness}
+
+Manokaran, Naor, Raghavendra and Schwartz~\cite[Theorem~1.3]{MNRS} proved that under
+the Unique Games Conjecture, for a fixed finite terminal metric,
+approximating 0-Extension strictly better than the earthmover
+integrality gap for that metric is NP-hard. For each sufficiently
+large fixed \(k\), use the particular finite metric of Theorem~\ref{thm:gap},
+including the extra leaves if needed. Its gap is at least the ratio
+of our single instance. Choosing half the absolute constant in
+Theorem~\ref{thm:gap} therefore gives, under that conjecture, NP-hardness within
+\((c/2)\log k/\log\log k\) for every sufficiently large fixed \(k\).
+Each such instance has rational costs and integer distances. This
+argument requires no uniform reduction as \(k\) grows. It gives no
+hardness assertion for cost graphs excluding a prescribed minor.
+Theorem~\ref{thm:gap} and the rounding arguments use no complexity conjecture.
+
+\clearpage
+\section*{Scope of the finite checks}
+The proofs above establish existence and the asymptotic estimates analytically.
+The accompanying Python script checks rational bounds on the constants and tests individual inequalities on finite examples. It enumerates permutation prescriptions on four symbols, graphs with edge weights in \(\{0,1,2\}\) on four vertices for the greedy forest bound, and indicator labelings of a single four-segment lift with two points per fiber.
+It tests expansion and median bounds on \(K_{3,3}\), checks projection distances and matching couplings over a four-cycle, and propagates three labelings through a three-step construction using four labels on a line.
+Further tests concern empirical measures on six points and stopping on a binary tree with eight leaves.
+These small lifts illustrate the identities used in the induction. They need not satisfy the large-parameter hypotheses of Lemma~\ref{lem:lift}.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{AGGNT}
+Ittai Abraham, Cyril Gavoille, Anupam Gupta, Ofer Neiman, and Kunal Talwar.
+\href{https://doi.org/10.1137/17M1112406}{Cops, robbers, and threatening skeletons: Padded decomposition for minor-free graphs}.
+\emph{SIAM Journal on Computing} 48(3), 1120--1145, 2019.
+
+\bibitem{CZ}
+Qingyun Chen and Weihao Zhu.
+\href{https://arxiv.org/abs/2611.33928}{Almost tight hardness of approximation for 0-Extension}.
+Preprint, \href{https://doi.org/10.48550/arXiv.2611.33928}{arXiv:2611.33928}, November 2026.
+
+\bibitem{CF}
+Jonathan Conroy and Arnold Filtser.
+\href{https://doi.org/10.1145/3717823.3718252}{How to protect yourself from threatening skeletons: Optimal padded decompositions for minor-free graphs}.
+In \emph{Proc. STOC 2025}, pp.\,2281--2292.
+
+\bibitem{FHRT}
+Jittat Fakcharoenphol, Chris Harrelson, Satish Rao, and Kunal Talwar.
+\href{https://dblp.org/rec/conf/soda/FakcharoenpholHRT03}{An improved approximation algorithm for the 0-extension problem}.
+In \emph{Proc. SODA 2003}, pp.\,257--265.
+
+\bibitem{KKMR}
+Howard Karloff, Subhash Khot, Aranyak Mehta, and Yuval Rabani.
+\href{https://doi.org/10.1145/1132516.1132595}{On earthmover distance, metric labeling, and 0-extension}.
+In \emph{Proc. STOC 2006}, pp.\,547--556.
+
+\bibitem{MNRS}
+Rajsekar Manokaran, Joseph Naor, Prasad Raghavendra, and Roy Schwartz.
+\href{https://doi.org/10.1145/1374376.1374379}{SDP gaps and UGC hardness for multiway cut, 0-extension, and metric labeling}.
+In \emph{Proc. STOC 2008}, pp.\,11--20.
+
+\bibitem{ST}
+Roy Schwartz and Nitzan Tur.
+\href{https://doi.org/10.1145/3406325.3451071}{The metric relaxation for 0-extension admits an \(\Omega(\log^{2/3} k)\) gap}.
+In \emph{Proc. STOC 2021}, pp.\,1601--1614.
+\end{thebibliography}
+\endgroup
+\end{document}
