@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -16,7 +16,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For 0-Extension with exactly k terminals, the earthmover and metric linear programs both have worst-case integrality gap of order log k / log log k. With terminal aspect ratio at most R, these orders become min{log k / log log k, √R} and min{log k / log log k, R}, respectively. One instance realizes both lower bounds up to absolute constants for each pair of budgets.</p><p>The proof uses graph lifts of increasing height. A scalar variation estimate and partitions of small balls exclude intermediate spread on cheap edges. Stopping at the first expensive edge keeps the cost independent of the number of levels.</p><p>The new aspect-ratio theorem follows by changing the terminal distances on a fixed cost graph and choosing an intermediate lift for the fractional assignment. A sharper stopping argument pairs each end matching with its adjacent internal segment.</p><p>When the cost graph and a graph realizing the terminal metric both exclude a complete minor of order r, the lower bound is of order log r / log log r. Under either restriction the upper bound is O(log r).</p>",
+  "description": "<p>For 0-Extension with exactly k terminals, the earthmover and metric relaxations both have worst-case integrality gap of order g(k) = log k / log log k. For k ≥ 4 and terminal aspect ratio at most R ≥ 1, the respective orders are min{g(k), √R} and min{g(k), R}. A single instance attains both lower bounds up to absolute constants for each pair of parameters.</p><p>The construction uses graph lifts of increasing height and places all nonterminal cost on the finest edges. Scalar variation and partitions of small balls control the loss of spread at the first expensive edge. Changing the terminal distances and assigning distributions at an intermediate level give the joint lower bounds.</p><p>The Lean 4 companion proves all eight numbered results, including the joint aspect-ratio theorem.</p>",
   "keywords": [
     "0-Extension",
     "integrality gaps",

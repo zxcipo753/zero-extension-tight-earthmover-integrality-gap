@@ -1212,21 +1212,19 @@ the lower-bound constant. The witnesses have rational costs and
 integer distances. The reduction keeps the terminal metric.
 We claim neither uniformity in \(k\) nor hardness for minor-free cost graphs. The LP bounds use no complexity conjecture.
 
-\section*{Verification scope}
-The Python companion tests constants and individual steps on finite
-examples, including transport between corner descendants and the
-shared-proposal calculation. The examples do not establish existence
-of the lifts or the asymptotic estimates.
-
-The Lean 4 companion proves scalar variation on finite subdivision trees
-and compares the LPs conditional on a family of geometric models.
-It does not construct that family or establish the uniform lift and
-partition estimates. Its stopping argument uses a smaller threshold
-and a weaker constant. The sharper charge, the rounding proofs and
-Theorem~\ref{thm:aspect} are analytic.
+\section*{Formalization}
+The Lean 4 companion proves all eight numbered results. It constructs the lifts,
+proves the stopping estimate, and gives a single instance for both lower bounds
+in Theorem~\ref{thm:aspect}, together with the two upper bounds. The separate
+upper bounds for excluded minors and the conditional hardness argument
+remain outside the formalization. The Python companion checks finite examples
+and numerical inequalities.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+Qian Peng and Peiwei Wu developed the research program and proof strategy
+and take responsibility for the paper. They used Antigravity and Codex to
+explore proofs, write verification scripts, formalize results in Lean 4,
+and draft the manuscript.
 
 \begingroup
 \small

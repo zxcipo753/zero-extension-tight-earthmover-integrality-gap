@@ -5,7 +5,7 @@ December 28, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unime
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](zero-extension-lean4.tar.gz) · [Citation](CITATION.cff)
 
-The [published baseline](https://doi.org/10.5281/zenodo.25697969) contains the unrestricted gap theorem. The manuscript here also determines the dependence on terminal aspect ratio and tightens the stopping estimate. The link identifies the earlier deposit.
+The [version history](https://doi.org/10.5281/zenodo.25696550) includes the [original gap theorem](https://doi.org/10.5281/zenodo.25697969) and the [aspect-ratio theorem](https://doi.org/10.5281/zenodo.25704518). Version 1.1.1 expands the Lean 4 proofs. The mathematical statements are unchanged.
 
 ## Results
 
@@ -34,8 +34,8 @@ tectonic main.tex
 
 The Python verifier uses exact arithmetic and the standard library. It checks numerical inequalities, permutation forcing, forest selection, expansion, small lifts, tails and stopping. For the aspect-ratio argument it enumerates leaf extensions of finite pseudometrics, first-acceptance events and matchings between descendant laws. These tests do not prove the asymptotic statements. PDF build metadata may change the checksum on recompilation.
 
-## Formal scope
+## Formalization
 
-The Lean 4 archive proves scalar variation on finite trees and derives the comparison of the LPs given a family of geometric models. The construction of the family, including uniform lift counts and the local partitions, remains outside the formalization. The formal proof uses the earlier fixed expense threshold and a weaker stopping constant. The sharper estimate, the joint aspect-ratio theorem, the full upper bounds and the hardness application are analytic.
+The Lean 4 companion proves Theorems 1 and 8 and Lemmas 2–7. It constructs the lifts and partitions, proves the stopping inequality with factor 100, and gives both aspect-ratio bounds with a common lower-bound instance. The separate upper bounds for excluded minors, the full cost interpolation formula and the conditional hardness argument remain outside this scope.
 
-Extract the archive into an empty directory. See its SCOPE.md for the precise hypotheses and its README.md for the distinction between the recorded kernel checks and the current manuscript binding.
+Extract `zero-extension-lean4.tar.gz` in an empty directory. The archive's `SCOPE.md` maps the results to their declarations. Its `README.md` explains the recorded checks and how to reproduce them.
