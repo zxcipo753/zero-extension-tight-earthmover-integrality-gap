@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -16,13 +16,14 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For every sufficiently large k, we construct a 0-Extension instance with exactly k terminals and an integrality gap of Ω(log k / log log k) for both the earthmover and metric linear programs. This matches the upper bound of Fakcharoenphol, Harrelson, Rao and Talwar up to absolute constants.</p><p>The construction uses iterated graph lifts and a single distribution on the finest edges. A uniform bound on scalar variation and a partition of small metric balls rule out intermediate spread on inexpensive edges. Stopping at the first expensive edge prevents losses from accumulating with the number of lifts.</p><p>When the cost graph and a graph realizing the terminal metric both exclude a complete minor of order r, the lower bound is Ω(log r / log log r). Under either restriction the upper bound is O(log r). The precise dependence on r remains open.</p><p>Version 1.0.1 attaches the Stage-1 Lean 4 companion archive (zero-extension-tight-gap-lean4-v101.tar.gz: 223/223 verified roots, 119 theorems, 36,859 kernel-checked declarations; exact formalization scope documented in SCOPE.md; manuscript and finite verification script unchanged from v1.0.0).</p>",
+  "description": "<p>For 0-Extension with exactly k terminals, the earthmover and metric linear programs both have worst-case integrality gap of order log k / log log k. With terminal aspect ratio at most R, these orders become min{log k / log log k, √R} and min{log k / log log k, R}, respectively. One instance realizes both lower bounds up to absolute constants for each pair of budgets.</p><p>The proof uses graph lifts of increasing height. A scalar variation estimate and partitions of small balls exclude intermediate spread on cheap edges. Stopping at the first expensive edge keeps the cost independent of the number of levels.</p><p>The new aspect-ratio theorem follows by changing the terminal distances on a fixed cost graph and choosing an intermediate lift for the fractional assignment. A sharper stopping argument pairs each end matching with its adjacent internal segment.</p><p>When the cost graph and a graph realizing the terminal metric both exclude a complete minor of order r, the lower bound is of order log r / log log r. Under either restriction the upper bound is O(log r).</p>",
   "keywords": [
     "0-Extension",
     "integrality gaps",
     "earthmover distance",
     "metric partitions",
     "graph lifts",
-    "excluded minors"
+    "excluded minors",
+    "terminal aspect ratio"
   ]
 }

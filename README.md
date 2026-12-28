@@ -3,48 +3,39 @@
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
 December 28, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](zero-extension-lean4.tar.gz) · [Citation](CITATION.cff)
 
-## Result
+The [published baseline](https://doi.org/10.5281/zenodo.25697969) contains the unrestricted gap theorem. The manuscript here also determines the dependence on terminal aspect ratio and tightens the stopping estimate. The link identifies the earlier deposit.
 
-For every sufficiently large number $k$ of terminals, a single instance gives a gap of $\Omega(\log k/\log\log k)$ for both LPs. The upper bound of Fakcharoenphol, Harrelson, Rao and Talwar gives the matching order.
+## Results
 
-The proof assigns all nonterminal cost to edges at the finest level of a sequence of graph lifts. For an integral labeling, a scalar variation estimate and a partition of small balls rule out intermediate spread on inexpensive edges. Stopping at the first expensive edge keeps the charges disjoint as the number of levels grows.
+Let $I$ be the integral optimum, $E$ the earthmover LP optimum and $P$ the metric LP optimum. Write $g(k)=\log k/\log\log k$ for $k\ge 4$. The aspect ratio is the largest terminal distance divided by the smallest nonzero one.
 
-| Hypothesis | Lower bound for both LPs | Upper bound for both LPs |
+| Instance class | Worst-case $I/E$ | Worst-case $I/P$ |
 | --- | --- | --- |
-| Exactly $k$ terminals | $\Omega(\log k/\log\log k)$ | $O(\log k/\log\log k)$ |
-| Cost graph excludes $K_r$ as a minor | $\Omega(\log r/\log\log r)$ | $O(\log r)$ |
-| A graph realizing the terminal metric excludes $K_r$ as a minor | $\Omega(\log r/\log\log r)$ | $O(\log r)$ |
+| Exactly $k$ terminals | $\Theta(g(k))$ | $\Theta(g(k))$ |
+| Exactly $k$ terminals and aspect ratio at most $R\ge1$ | $\Theta(\min\{g(k),\sqrt R\})$ | $\Theta(\min\{g(k),R\})$ |
 
-The minor-free examples satisfy both restrictions at once by vertex count. Section 9 gives a self-contained linear bound in $r$ and derives the logarithmic bound from [Conroy and Filtser, Theorem 2](https://arxiv.org/abs/2504.00278). The exact dependence on $r$ remains open.
+A single instance realizes both lower bounds up to constants for each pair of budgets. The proof puts nonterminal costs on the finest edges of a hierarchy of graph lifts. A scalar variation estimate and partitions of small balls exclude intermediate spread on cheap edges. The first expensive edge on a path pays for loss of spread without a factor for the height.
 
-Section 10 applies [Manokaran, Naor, Raghavendra and Schwartz, Theorem 1.3](https://doi.org/10.1145/1374376.1374379) under the Unique Games Conjecture for each sufficiently large fixed $k$. The transfer gives no minor restriction on the cost graph.
+Section 10 keeps the cost graph fixed and lengthens the terminal distances. The integral optimum stays of order $L$, the metric optimum stays of order one, and the earthmover optimum grows as $\sqrt{1+h}$ when a length $h\in[0,L]$ is added at each terminal. An intermediate level controls transport between the resulting distributions.
+
+If both the cost graph and a graph realizing the terminal metric exclude $K_r$, both gaps are at least of order $\log r/\log\log r$ by vertex count. Section 9 proves an $O(r)$ bound under either restriction and uses [Conroy and Filtser](https://arxiv.org/html/2504.00278v1#S6) for $O(\log r)$. The dependence on $r$ is unresolved in general. With both exclusions and $k\ge r$ for large $r$, Section 10 recovers matching order $\sqrt R$ for $I/E$ when $R\le g(r)^2$, and order $R$ for $I/P$ when $R\le g(r)$. The hardness application in Section 11 assumes the Unique Games Conjecture and uses [Manokaran et al.](https://doi.org/10.1145/1374376.1374379) for each fixed terminal metric.
 
 ## Reproduction
 
-Check the distributed files before rebuilding. The manifest covers the manuscript, its source, the verifier, this guide and the citation file. The metadata for Zenodo are excluded.
+Check the distributed files before rebuilding. The manifest covers the manuscript, its source, both companions, this guide and the citation file. The service metadata are kept separately.
 
-```sh
+~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -IB -W error verify.py
+python3 -IB -W error verify.py
 tectonic main.tex
-```
+~~~
 
-The verifier uses the Python 3 standard library and exact integer or rational arithmetic. It needs assertions enabled. Tectonic may fetch TeX packages on the first build. A fresh PDF can have a different checksum because of build metadata.
+The Python verifier uses exact arithmetic and the standard library. It checks numerical inequalities, permutation forcing, forest selection, expansion, small lifts, tails and stopping. For the aspect-ratio argument it enumerates leaf extensions of finite pseudometrics, first-acceptance events and matchings between descendant laws. These tests do not prove the asymptotic statements. PDF build metadata may change the checksum on recompilation.
 
-## What the script checks
+## Formal scope
 
-| Calculation | Finite scope |
-| --- | --- |
-| Numerical inequalities | Rational bounds for the constants used in the proof |
-| Permutation forcing | 4,992 cases on four symbols |
-| Projection and transport | 1,024 ordered pairs, plus compositions of matchings |
-| Greedy forest | 4,096 weighted graphs on four vertices |
-| Expansion and median inequality | 1,522 marked boundaries on the complete bipartite graph $K_{3,3}$, plus ternary scalar maps |
-| Scalar variation | 1,024 indicator labelings of one lift |
-| Iterated transport and edge weights | Three labelings of a hierarchy with 6,912 bottom edges |
-| Thresholds and tails | 1,179 intermediate-spread empirical laws |
-| Stopping | 19,683 combinations of leaf values and stopping flags |
+The Lean 4 archive proves scalar variation on finite trees and derives the comparison of the LPs given a family of geometric models. The construction of the family, including uniform lift counts and the local partitions, remains outside the formalization. The formal proof uses the earlier fixed expense threshold and a weaker stopping constant. The sharper estimate, the joint aspect-ratio theorem, the full upper bounds and the hardness application are analytic.
 
-The finite examples test individual steps. The uniform existence of the lifts, the estimates for arbitrary height and the asymptotic gap follow from the proofs in Sections 2–8.
+Extract the archive into an empty directory. See its SCOPE.md for the precise hypotheses and its README.md for the distinction between the recorded kernel checks and the current manuscript binding.

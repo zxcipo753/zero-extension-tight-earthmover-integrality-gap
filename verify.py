@@ -1,6 +1,6 @@
 """Exact finite checks for the accompanying paper. No files, network, randomness or packages.
 
-Run with OMP_NUM_THREADS=1 python3 -IB -W error verify.py.
+Run with python3 -IB -W error verify.py.
 The small lifts test identities. They are not the asymptotic gap examples.
 """
 from collections import Counter, deque
@@ -25,7 +25,7 @@ def constants():
     q = 100*(M+3)/a
     assert q.denominator == 1
     q = int(q)
-    B = a/(10**6*d*q*K)
+    B = a/(d*q)
     # Rational majorants for the exponential and binomial estimates.
     # e^2.03 < 3^3, e^.099 < 3.
     assert 3**3*300*Q(103, 100)**99*3 < 2**26
@@ -45,7 +45,7 @@ def constants():
     assert q*B <= a/d and q*(a-B) > M+1
     assert (256*K+16)*B + a/4 < a
     assert B/2 < a < Q(1, 128)
-    assert 6*d+1 < 48*d and B/(48*d) < Q(q, 128)
+    assert B/(d+1) < Q(q,128)
     assert 8*Q(1, 3)-1 > 1
     print("PASS  rational constant bounds, q =", q)
 
@@ -347,6 +347,125 @@ def stopping():
     print("PASS  first-expense calculations =", count)
 
 
+def layer_charge():
+    # K_{3,3} in each internal segment, identity end matchings.
+    # A common denominator of 9 counts a matching edge three times.
+    count = 0
+    for q in (4, 5):
+        for marks in product(range(8), repeat=q-1):
+            sizes = [bin(i).count("1") for i in marks]
+            if any(x+y >= 3 for x,y in zip(sizes,sizes[1:])):
+                continue
+            loss = 3*(sizes[0]+sizes[-1])
+            paid = 0
+            for x,y in zip(sizes,sizes[1:]):
+                crossing = x*(3-y) + (3-x)*y
+                assert x+y <= crossing
+                loss += x*y
+                paid += crossing
+            assert loss <= 3*paid
+            count += 1
+    print("PASS  adjacent layer charges =", count)
+
+
+def terminal_lengthening():
+    # Three terminals, three nonterminals. Repeated coordinates are allowed.
+    count = 0
+    for coords in product(range(5), repeat=3):
+        pos = (0, 1, 4) + coords
+        for L in (1, 2, 5):
+            dist = [[abs(x-y) for x in pos] for y in pos]
+            plus = [[dist[i][j]+(i!=j)*L*((i<3)+(j<3)) for j in range(6)]
+                    for i in range(6)]
+            for i,j,k in product(range(6), repeat=3):
+                assert plus[i][j] <= plus[i][k]+plus[k][j]
+            costs = [(3,4,Q(1,3)), (4,5,Q(2,3)), (0,3,Q(1,4*L)),
+                     (1,3,Q(1,4*L)), (2,5,Q(1,2*L))]
+            def cost(d, f):
+                return sum(w*d[f[i]][f[j]] for i,j,w in costs)
+            assert cost(plus,range(6)) == cost(dist,range(6))+1
+            for labels in product(range(3), repeat=3):
+                f = (0,1,2)+labels
+                assert cost(plus,f) >= cost(dist,f)
+            count += 1
+    print("PASS  terminal lengthenings =",count)
+
+
+def aspect_proposals():
+    # Unnormalized acceptance masses on a line, diameter 100, s=10.
+    points = (0, 1, 11, 100)
+    s = 10
+    near = []
+    for z in product(range(7), repeat=4):
+        if sum(z)!=6:
+            continue
+        mu = tuple(Q(x,6) for x in z)
+        h = tuple(sum(a*abs(x-y) for x,a in zip(points,mu)) for y in points)
+        if min(h)>2*s:
+            continue
+        p = tuple(a*max(0,1-r/(8*s)) for a,r in zip(mu,h))
+        assert sum(p) >= Q(1,2)
+        near.append((mu,h,p))
+    count = 0
+    for (mu,h,p),(nu,g,r) in product(near,repeat=2):
+        # Monotone coupling, computed by matching quantile slots.
+        def samples(law):
+            return [x for x,a in zip(points,law) for _ in range(int(6*a))]
+        b = mean(abs(x-y) for x,y in zip(samples(mu),samples(nu)))
+        assert abs(min(h)-min(g)) <= b
+        assert max(abs(x-y) for x,y in zip(h,g)) <= b
+        assert sum(abs(x-y) for x,y in zip(mu,nu)) <= 2*b
+        # Integrate acceptance separately on each of the four proposal lines.
+        union = one = Q(0)
+        for x,y in zip(p,r):
+            cuts = sorted(set([Q(0),x,y,Q(1)]))
+            for u,v in zip(cuts,cuts[1:]):
+                if u<x or u<y:
+                    union += (v-u)/4
+                if (u<x) != (u<y):
+                    one += (v-u)/4
+        bound = sum(abs(x-y) for x,y in zip(p,r))/sum(max(x,y) for x,y in zip(p,r))
+        assert one/union == bound <= 2*(2*b+b/(8*s))
+        assert all(abs(x-y) <= 16*s+b for x,a in zip(points,p)
+                   for y,w in zip(points,r) if a>0 and w>0)
+        count += 1
+    print("PASS  ordered empirical pairs for shared proposals =",count)
+
+
+def coarse_assignment():
+    # Two lifts over a four-cycle. Compare the two choices of level by
+    # exhaustive minimum-cost matchings on the descendant supports.
+    V = list(range(4))
+    E = [(0, 1), (1, 2), (2, 3), (3, 0)]
+    q = 4
+    mid, edges, upper, _, pos = lift(V, E, q)
+    fine, bottom, lower, _, _ = lift(mid, edges, q)
+    dist = graph_dist(fine, bottom)
+    coarse = graph_dist(V, E)
+    support = {x: tuple(z for y in upper[x] for z in lower[y]) for x in V}
+    def best(xs, ys, h):
+        return min(sum(dist[x][y]+2*h*(x!=y) for x,y in zip(xs,perm))
+                   for perm in permutations(ys))/Q(len(xs))
+    count = 0
+    for h in (0, 1, 4, 15):
+        prices = {}
+        for x,y in product(V, repeat=2):
+            prices[x,y] = best(support[x], support[y], h)
+            assert prices[x,y] == q*q*coarse[x][y]+2*h*(x!=y)
+        maps = [{x:(w if j <= a else v) for x,(w,v,j) in pos.items()}
+                for a in range(q)]
+        for x,y in edges:
+            assert best(lower[x], lower[y], h) == q+2*h
+            assert mean(prices[p[x],p[y]] for p in maps) == q+Q(2*h,q)
+            count += 1
+        for z in V:
+            for x in upper[z]:
+                assert all(p[x] == z for p in maps)
+                for y in lower[x]:
+                    assert max(dist[y][v]+2*h*(y!=v) for v in support[z]) <= 4*(1+q)+2*h
+    print("PASS  two-level descendant transport cases =",count)
+
+
 if __name__ == "__main__":
     constants()
     permutations_check()
@@ -357,4 +476,8 @@ if __name__ == "__main__":
     hierarchy()
     partition_tails()
     stopping()
+    layer_charge()
+    terminal_lengthening()
+    aspect_proposals()
+    coarse_assignment()
     print("All finite checks passed. The general argument is in the accompanying paper.")
