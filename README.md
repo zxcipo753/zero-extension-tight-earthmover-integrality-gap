@@ -5,7 +5,7 @@ December 28, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unime
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Lean 4 companion](zero-extension-lean4.tar.gz) · [Citation](CITATION.cff)
 
-The [version history](https://doi.org/10.5281/zenodo.25696550) includes the [original gap theorem](https://doi.org/10.5281/zenodo.25697969) and the [aspect-ratio theorem](https://doi.org/10.5281/zenodo.25704518). Version 1.1.1 expands the Lean 4 proofs. The mathematical statements are unchanged.
+The [version history](https://doi.org/10.5281/zenodo.25696550) includes the [original gap theorem](https://doi.org/10.5281/zenodo.25697969) and the [aspect-ratio theorem](https://doi.org/10.5281/zenodo.25704518). Version 1.1.1 expands the Lean 4 proofs. Version 1.1.2 (preserving the original first-release date December 28, 2026) refines the exposition and proof structure (tightening the inductive scalar estimate via path lifting and cut-mass variance) while keeping all eight numbered statements byte-identical and refreshing the manuscript digest in `zero-extension-lean4.tar.gz` without altering any Lean source or kernel export.
 
 ## Results
 
