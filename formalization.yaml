@@ -1,0 +1,223 @@
+version: v0.4
+project:
+  name: "A tight Ω(log k / log log k) integrality gap for the earthmover and metric relaxations of 0-Extension"
+  description: >-
+    In 0-Extension, the worst ratios of integral cost to earthmover and
+    metric LP cost both have order g(k) = log₂ k / log₂(log₂ k). For every
+    sufficiently large k one instance with exactly k terminals witnesses
+    both lower bounds. Separately, for every sufficiently large r both
+    ratios can be at least c g(r) while the cost graph and a realization
+    of the terminal metric both exclude K_r as a minor. For exactly k ≥ 4
+    terminals and real aspect bound R ≥ 1, the two suprema have orders
+    min(g(k), √R) and min(g(k), R), respectively, with absolute constants
+    and a common lower witness for each pair. The proof uses uniform lifts,
+    partitions of small sets, bundle expansion, scalar variation, a spread
+    dichotomy and a stopping estimate for ordinary parents and the root.
+    It includes general and aspect-dependent rounding. The separate
+    excluded-minor upper bounds and conditional hardness transfer are
+    outside the formalization.
+  url: https://github.com/zxcipo753/zero-extension-tight-earthmover-integrality-gap
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: >-
+    MIT covers this repository snapshot. The Zenodo deposit retains
+    Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+classification:
+  arxiv: [cs.DS, math.CO, math.OC]
+  msc2020: [68W25, 90C27, 90C05, 05C85]
+
+sources:
+  - type: paper
+    title: "A tight Ω(log k / log log k) integrality gap for the earthmover and metric relaxations of 0-Extension"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25830184"
+    location: "Zenodo v1.1.2, 28 December 2026, Theorems 1 and 8 and Lemmas 2–7 in §§1–8 and §10"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: >-
+      Concept DOI 10.5281/zenodo.25696550. Version 1.1.2 updates manuscript
+      exposition and keeps the eight numbered mathematical statements and all
+      65 Lean proof modules intact relative to v1.1.1 (doi:10.5281/zenodo.25711445)
+      and v1.1.0. The proof includes the general rounding estimate of §9.4.
+      Konstantin Makarychev's STOC 2027 catalogued metric-gap comparison cited
+      in v1.1.2 §1 is context only.
+  - type: paper
+    title: Almost Tight Hardness of Approximation for 0-Extension
+    authors: [Qingyun Chen, Weihao Zhu]
+    id: "arXiv:2611.33928"
+    location: "Theorem 1 and §§3–6, especially the proof in §6.3"
+    relationship: adapts
+    note: >-
+      Peng and Wu adapt the small-set partitions and cloud measures of
+      the fixed-height construction. Chen and Zhu obtain an earthmover
+      gap Ω_ε((log k)^(1−ε)) for every fixed 0 < ε < 1 and arbitrarily
+      large k. Here the height grows and the bound holds for every
+      sufficiently large k. No height-uniform estimate is assumed from
+      that paper. Its hardness theorem is outside the comparison.
+  - type: paper
+    title: An Improved Approximation Algorithm for the 0-Extension Problem
+    authors: [Jittat Fakcharoenphol, Chris Harrelson, Satish Rao, Kunal Talwar]
+    id: https://dblp.org/rec/conf/soda/FakcharoenpholHRT03
+    location: "SODA 2003, pp. 257–265. See also Peng and Wu §9.4."
+    relationship: independently-proves
+    note: >-
+      Gap.Round.general supplies a self-contained finite-probability
+      proof of the O(log k / log log k) metric LP rounding bound used
+      in Theorem 8. It uses the SODA paper’s scale-averaging idea via
+      height bands, permutations and log-uniform radii. The claim here
+      concerns the cost guarantee. The algorithm's running time is
+      outside scope.
+  - type: paper
+    title: On Earthmover Distance, Metric Labeling, and 0-Extension
+    authors: [Howard Karloff, Subhash Khot, Aranyak Mehta, Yuval Rabani]
+    id: "doi:10.1137/070685671"
+    location: "SIAM Journal on Computing 39(2), 371–387, 2009. See also STOC 2006, §6, Theorem 9."
+    relationship: independently-proves
+    note: >-
+      Gap.Proposal.earthRound gives a direct proof of the O(√R)
+      earthmover rounding bound for 0-Extension using reweighted proposals
+      and a shared threshold. The earlier Ω(√log k) gap for this LP
+      supplies context. The separate Ω(log k) lower bound for general
+      metric labeling is outside scope.
+  - type: paper
+    title: "Approximation Algorithms for Classification Problems with Pairwise Relationships: Metric Labeling and Markov Random Fields"
+    authors: [Jon Kleinberg, Éva Tardos]
+    id: "doi:10.1145/585265.585268"
+    location: "Journal of the ACM 49(5), 616–639, 2002, §3"
+    relationship: adapts
+    note: >-
+      The shared label and threshold idea enters the bounded-aspect
+      earthmover proof. Gap.Proposal.correlated uses finite minimization
+      and a mixture of labelings to obtain the required disagreement bound.
+  - type: paper
+    title: "The metric relaxation for 0-extension admits an Ω(log^(2/3) k) gap"
+    authors: [Roy Schwartz, Nitzan Tur]
+    id: "doi:10.1145/3406325.3451071"
+    location: "STOC 2021, pp. 1601–1614"
+    relationship: adapts
+    note: >-
+      Peng and Wu credit the expander extension construction behind
+      this metric gap. Their subdivided lifts and stopped descent
+      address the stronger earthmover LP as well.
+  - type: paper
+    title: Approximation Algorithms for the 0-Extension Problem
+    authors: [Gruia Călinescu, Howard Karloff, Yuval Rabani]
+    id: "doi:10.1137/S0097539701395978"
+    location: "SIAM Journal on Computing 34(2), 358–372, 2005"
+    relationship: background
+    note: Earlier Ω(√log k) metric LP lower bound, cited for comparison in §1.
+  - type: paper
+    title: "How to Protect Yourself from Threatening Skeletons: Optimal Padded Decompositions for Minor-Free Graphs"
+    authors: [Jonathan Conroy, Arnold Filtser]
+    id: "doi:10.1145/3717823.3718252"
+    location: "STOC 2025, pp. 2281–2292. See arXiv:2504.00278v1, §6."
+    relationship: background
+    note: Peng and Wu use this partition bound in the excluded-minor upper bounds outside the formalization.
+  - type: paper
+    title: SDP Gaps and UGC Hardness for Multiway Cut, 0-Extension, and Metric Labeling
+    authors: [Rajsekar Manokaran, Joseph Naor, Prasad Raghavendra, Roy Schwartz]
+    id: "doi:10.1145/1374376.1374379"
+    location: "STOC 2008, pp. 11–20, Theorem 1.3 as cited in Peng and Wu §11"
+    relationship: background
+    note: The conditional hardness transfer for a fixed terminal metric is outside the formalization.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25830184"
+    relationship: builds-on
+    note: >-
+      The authors' v1.1.2 zero-extension-lean4.tar.gz supplies Gap.lean,
+      the toolchain, the manifest and 59 of 65 Gap modules byte for byte
+      (matching v1.1.1 at doi:10.5281/zenodo.25711445 on those Lean sources).
+      For Comparator, Law adjusts imports and proofs, Graphs adjusts a
+      symmetry proof and Subdivision replaces an index proof. Graphs,
+      Origin, AllScales and Applications use explicit natural-to-real
+      casts and matching proof rewrites. The mathematical constants and
+      hypotheses are unchanged. This package adds GapChallenge and
+      GapSolution and scopes the build options by library.
+  - id: "doi:10.5281/zenodo.25711445"
+    relationship: other
+    note: "Earlier v1.1.1 companion whose 65 Lean proof modules carry over to v1.1.2."
+  - id: "doi:10.5281/zenodo.25704518"
+    relationship: builds-on
+    note: >-
+      The v1.1.0 companion retains the earlier conditional comparison.
+      The expanded library constructs the geometric family, proves the
+      uniform estimates and supplies both sides of Theorem 8.
+  - id: "doi:10.5281/zenodo.25697969"
+    relationship: builds-on
+    note: >-
+      The v1.0.1 companion is the earlier proof library. Its Lean sources
+      carry over to v1.1.0. Those two releases precede the expansion in v1.1.1.
+  - id: https://github.com/zxcipo753/zero-extension-euler-genus-deletion-gaps
+    relationship: adapts
+    note: >-
+      The companion at doi:10.5281/zenodo.25698902 shares the authors'
+      earlier gap construction. In the other direction, Gap.Mesh,
+      Gap.Bands, Gap.Radius and Gap.General reuse and adapt finite interval
+      laws and rounding arguments from ZeroExt.Law and ZeroExt.Rounding.
+      The general bound here requires no genus or vertex-deletion budget.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    Qian Peng and Peiwei Wu developed the research program and proof
+    strategy. They credit Antigravity and Codex jointly for proof
+    exploration, verification scripts, Lean formalization and manuscript
+    drafting. Codex also prepared and statically reviewed this package.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    Both supplied Colab runs attributed to ae45475e335cff5349baedb02043ea20fa19cb87
+    reported successful builds and Comparator exit 0 on all eight
+    targets. Both con-ron and con-leche reported 28,939 declarations
+    with --verified. Lean's default kernel also accepted. Both logs omit
+    the commit hash, disable sandboxing and warn of a Mathlib URL change.
+    This is preliminary evidence for §5. Codex performed a separate
+    static §7 pre-audit of the statements, proof sources, literature
+    and metadata. No Palomar verification, registration or peer review
+    is claimed.
+
+scope:
+  included: >-
+    All eight numbered results in §§1–8 and §10. Theorem 1 is Gap.gap
+    and Theorem 8 is Gap.aspect. Lemmas 2–4 are
+    Gap.Base.uniformLift, Gap.Network.sets and Gap.Geometry.bundleBound.
+    Gap.Geometry.edgeBounds combines Lemmas 5 and 6. Gap.Geometry.ordinaryStop
+    and Gap.Geometry.rootStop split Lemma 7. The library constructs the
+    histories and geometries and proves the §9.4 general rounding estimate
+    needed by Theorem 8.
+  conventions: >-
+    Objective values are infima. Each supremum requires positivity of its
+    own denominator. Theorem 1 gives separate witnesses for terminal count
+    and forbidden minor order. Theorem 8 concerns finite nonnegatively
+    weighted graphs, with one common lower witness for each k and R.
+    The supporting lemmas retain their construction, scale, cost and
+    spread hypotheses. The README describes the index shift and thresholds.
+  excluded: >-
+    Section 9's separate O(r) and O(log r) excluded-minor upper bounds,
+    including the Conroy–Filtser application, and §11's Unique Games
+    Conjecture hardness transfer via Manokaran et al. lie outside the
+    formalization. Unnumbered corollaries including the combined minor
+    and aspect constraints and the finite Python examples are unselected.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+known_gaps:
+  - The minor-free results cover lower examples only. The separate upper bounds in §9 and the UGC hardness argument in §11 are unformalized.
+  - The proof uses the cost bounds needed for Theorem 8. It omits the full two-sided interpolation formula for each optimum. The Lean surcharge is twice the paper's leaf length.
+  - There is no general LP attainment theorem, running-time guarantee or determination of optimal dependence on the excluded minor order.
+  - The literature account establishes comparisons with the cited results. Priority and novelty remain undetermined.

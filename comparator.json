@@ -1,0 +1,15 @@
+{
+  "challenge_module": "GapChallenge",
+  "solution_module": "GapSolution",
+  "theorem_names": [
+    "Gap.gap",
+    "Gap.aspect",
+    "Gap.Base.uniformLift",
+    "Gap.Network.sets",
+    "Gap.Geometry.bundleBound",
+    "Gap.Geometry.edgeBounds",
+    "Gap.Geometry.ordinaryStop",
+    "Gap.Geometry.rootStop"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
